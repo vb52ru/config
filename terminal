@@ -95,6 +95,10 @@ cat .config/fish/config.fish
 if status is-interactive
 # Commands to run in interactive sessions can go here
   set -g fish_greeting ''
+
+  eval (/opt/homebrew/bin/brew shellenv)
+  fish_add_path -g /Library/PostgreSQL/17/bin
+
   set -gx PATH /usr/local/bin $PATH
   zoxide init fish | source
   #alias docker '/usr/local/bin/docker'
